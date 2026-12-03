@@ -1,0 +1,60 @@
+Layer 03 Source Notes
+1. Data center water use: JLARC, Data Centers in Virginia (Report 598, Dec. 2024)
+
+Link: https://jlarc.virginia.gov/pdfs/reports/Rpt598.pdf (Chapter 5, Figure 5-3)
+
+Figure used: Most data centers use about as much water as an average large office building (6.7 million gallons per year) or less, which works out to about 18,400 gallons per day. A few use substantially more, and some use less than a typical household. 
+virginia
+
+Why it's reliable:
+
+JLARC is the Virginia General Assembly's audit agency, and a GMU policy brief describes the report as the state's own nonpartisan study. 
+gmu
+It uses real utility records, not estimates from companies: water data for 2023 from the utilities serving Fairfax, Henrico, Loudoun, Mecklenburg and Prince William counties and the town of Wise. 
+virginia
+It covers nearly the whole industry. Data was not available for all data centers but was for the large majority. 
+virginia
+
+Limits to state: The data is from 2023. The 6.7 million is a benchmark for "most" buildings, so it works as a ceiling, not an exact average. Water use is per building, not per campus. 
+virginia
+
+2. Large office building: same JLARC benchmark
+
+Why it's reliable: It's JLARC's own comparison, so your data center and office figures come from one source and one method.
+
+Limit to state: The sources I reviewed don't define the building size. Check JLARC's methods appendix (Appendix B) or contact JLARC before describing the building in more detail.
+
+3. Household: U.S. EPA WaterSense, "Indoor Water Use in the United States"
+
+Link: https://19january2017snapshot.epa.gov/www3/watersense/pubs/indoor.html
+
+Figure used: The average American family of four uses 400 gallons of water per day, about 70 percent of it indoors. 
+epa
+
+Why it's reliable: It's a federal environmental agency's consumer program, and the number is widely used in water planning.
+
+Limits to state: The page is an archived January 2017 snapshot, so cite it as such, and look for a more recent EPA version. It's a national average, so Virginia households and individual families will differ. It includes outdoor use.
+
+4. Chip factory: EESI, "Data Centers and Water Consumption" (June 25, 2025)
+
+Link: https://eesi.org/articles/view/data-centers-and-water-consumption
+
+Figure used: An average chip manufacturing facility consumes approximately 10 million gallons of ultrapure water per day. 
+eesi
+
+Why it's reasonably reliable: EESI is a nonprofit that describes its mission as advancing science-based solutions on climate and energy, and the article lists its sources with links. 
+eesi
+
+Why it's the weakest source: It's a secondary source. EESI credits the figure to a World Economic Forum article (2024), which is itself a summary. That makes it an industry-wide estimate, not a measured Virginia number. 
+eesi
+
+
+Sources: JLARC Report 598 (2024) for data center and large office building; EPA WaterSense (archived 2017) for household; EESI (2025, citing the World Economic Forum) for chip factory (ultrapure water, industry average, estimate). Data center and office figures are per building, Virginia, 2023.
+
+Summary
+Source	Reliability	Main caveat
+JLARC (data center and office)	High	2023 data, a benchmark not an exact average
+EPA WaterSense (household)	High, but dated	2017 archive, national average
+EESI (chip factory)	Moderate	Secondary source, ultrapure water, not Virginia
+
+When you present it, say the chip factory number is an estimate. That is more credible than presenting it as exact.
