@@ -3,10 +3,11 @@
 # -- Import Libraries --
 import pandas as pd
 import matplotlib.pyplot as plt
+import streamlit as st
 
 
 # -- Load CSV --
-df=pd.read_csv(r"C:\Users\abiga\Downloads\verified_data_center_tax_exemptions_by_state.csv")
+df=pd.read_csv("raw_data/verified_data_center_tax_exemptions_by_state.csv")
 
 # -- Data Cleaning --
 # Keep only real states (drop the average/median rows and states with no annual number)
@@ -35,5 +36,4 @@ plt.legend(facecolor='lightgrey', fontsize=10, edgecolor='black') #legend
 plt.grid(axis='y', color='black', linestyle=':') #gridlines
 
 plt.tight_layout() #layout
-plt.savefig(r"C:\Users\abiga\Downloads\sales_tax_exemption_cost_by_state.png") #save figure
-plt.show() #show figure
+st.pyplot(fig)
