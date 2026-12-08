@@ -78,8 +78,8 @@ st.markdown(
 )
 st.markdown(
     "<div class='definition'>AI is driving a boom in data centers, but there is a scare amount of "
-    "public information about them. Bring more transparency to the effects of AI, declassify myths "
-    "about the effects of AI data centers.</div>",
+    "public information about them. We are trying to bring more transparency to the effects of AI, declassify misconceptions "
+    "about data centers.</div>",
     unsafe_allow_html=True,
 )
 
