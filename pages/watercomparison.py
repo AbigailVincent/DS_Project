@@ -13,18 +13,18 @@ html, body, [class*="css"] { font-family: 'Source Sans 3', sans-serif; color: #1
 .stApp { background-color: #F2F8FC; }
 h1 { font-family: 'Source Serif 4', serif !important; color: #0B3C5D !important; }
 h2, h3 { font-family: 'Source Serif 4', serif !important; color: #0076b5 !important; }
-.flow { display: flex; align-items: center; justify-content: center; gap: 20px;
-        flex-wrap: wrap; padding: 24px 12px; border: 1px solid #BBD7EA;
+.flow { display: flex; align-items: center; justify-content: center; gap: 8px;
+        flex-wrap: nowrap; padding: 16px 8px; border: 1px solid #BBD7EA;
         border-radius: 6px; background: #E3F1FA; }
-.block { text-align: center; min-width: 140px; }
-.block img { height: 100px; }
-.block .num { font-family: 'Source Serif 4', serif; font-size: 2.4rem;
+.block { text-align: center; min-width: 0; flex: 1 1 0; }
+.block img { height: 70px; max-width: 100%; object-fit: contain; }
+.block .num { font-family: 'Source Serif 4', serif; font-size: 1.7rem;
               font-weight: 700; color: #0B3C5D; line-height: 1.1; margin-top: 6px; }
-.block .lbl { color: #0B3C5D; font-size: 0.95rem; }
-.block .gal { color: #3F6F8F; font-size: 0.8rem; margin-top: 2px; }
-.arrow { text-align: center; color: #5BA3CF; }
-.arrow .sym { font-size: 2.6rem; line-height: 1; }
-.arrow .txt { font-size: 0.75rem; max-width: 90px; }
+.block .lbl { color: #0B3C5D; font-size: 0.8rem; }
+.block .gal { color: #3F6F8F; font-size: 0.68rem; margin-top: 2px; }
+.arrow { text-align: center; color: #5BA3CF; flex: 0 0 auto; }
+.arrow .sym { font-size: 1.8rem; line-height: 1; }
+.arrow .txt { font-size: 0.65rem; max-width: 70px; }
 .total { text-align: center; color: #3F6F8F; margin-top: 10px; }
 </style>
 """, unsafe_allow_html=True)
