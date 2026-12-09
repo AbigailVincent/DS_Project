@@ -29,8 +29,6 @@ ROWS = [
     ("Virginia",   "VA", 739,  732.8, 2024, "State sales tax only", True),
     ("Illinois",   "IL", 247,  370.6, 2023, "State and local (company-reported)", True),
     ("Georgia",    "GA", 313,  296.0, 2025, "State and local sales tax", True),
-    ("Iowa",       "IA", 126,  151.1, 2020, "Sales and property tax (older estimate)", False),
-    ("Nevada",     "NV",  86,  140.0, 2024, "Sales and property tax", False),
     ("Ohio",       "OH", 273,  127.4, 2025, "Sales and use tax", True),
     ("Minnesota",  "MN",  82,  114.2, 2025, "Sales and use tax", True),
     ("Washington", "WA", 123,  112.1, 2025, "State and local sales tax", True),
@@ -43,13 +41,9 @@ df = pd.DataFrame(ROWS, columns=["State", "Abbr", "Data centers", "Exemption ($M
 st.title("Sales Tax Exemptions and Data Centers")
 st.subheader("Do states with more data centers give up more tax revenue?")
 
-c1, c2 = st.columns(2)
-with c1:
-    scale = st.radio("Axis scale", ["Linear", "Log"], horizontal=True)
-with c2:
-    sales_only = st.checkbox("Sales tax only (leave out Iowa and Nevada)", value=False)
+scale = st.radio("Axis scale", ["Linear", "Log"], horizontal=True)
 
-data = df[df["Sales tax only"]] if sales_only else df
+data = df
 x = data["Data centers"].to_numpy(dtype=float)
 y = data["Exemption ($M)"].to_numpy(dtype=float)
 
@@ -101,7 +95,18 @@ fig.update_layout(
     hoverlabel=dict(bgcolor="#FFFFFF", bordercolor="#0076b5",
                     font=dict(color="#0B3C5D", size=14)),
 )
+if scale == "Log":
+    # clean, evenly readable tick labels (Plotly's default log ticks show stray digits like 2, 3, 5)
+    fig.update_xaxes(tickvals=[50, 100, 200, 500, 1000],
+                     ticktext=["50", "100", "200", "500", "1,000"],
+                     range=[np.log10(40), np.log10(1000)])
+    fig.update_yaxes(tickvals=[100, 200, 500, 1000, 2000],
+                     ticktext=["$100M", "$200M", "$500M", "$1B", "$2B"],
+                     range=[np.log10(70), np.log10(1500)])
 st.plotly_chart(fig, width="stretch", config={"displayModeBar": False})
+if scale == "Log":
+    st.caption("Log scale: each step up an axis is a multiplication, not a fixed addition, "
+               "so equal distances mean equal percentage differences.")
 
 # -- Step 6: plain-language reading and cautions --
 st.markdown(
@@ -126,6 +131,6 @@ st.caption(
     "Sources: Good Jobs First, Cloudy With a Loss of Spending Control (April 2025), for the most "
     "recent annual exemption cost each state reports; datacentermap.com/usa for data center counts. "
     "Only states that disclose a figure are shown, and years and scope differ by state "
-    "(some include local taxes, and Iowa and Nevada include property tax). Many states do not "
+    "(some include local taxes). Many states do not "
     "report this, so this is not a complete picture of all states."
 )
