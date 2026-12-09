@@ -55,7 +55,8 @@ y = data["Exemption ($M)"].to_numpy(dtype=float)
 
 # -- Step 4: correlation numbers --
 r = np.corrcoef(x, y)[0, 1]
-spearman = data["Data centers"].corr(data["Exemption ($M)"], method="spearman")
+# rank correlation = Pearson correlation of the ranks (avoids needing scipy)
+spearman = data["Data centers"].rank().corr(data["Exemption ($M)"].rank())
 
 m1, m2, m3, m4 = st.columns(4)
 m1.metric("Correlation (r)", f"{r:.2f}")
