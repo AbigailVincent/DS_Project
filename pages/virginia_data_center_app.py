@@ -21,8 +21,8 @@ st.markdown('''<style>.stApp {background:#ffffff;color:#12345b} [data-testid="st
 
 @st.cache_data
 def load_data():
-    safety = pd.read_csv('raw_data / virginia_county_safety_scores.csv')
-    projects = pd.read_csv('raw_data / _data_centers_clean.csv')
+    safety = pd.read_csv(ROOT 'raw_data / virginia_county_safety_scores.csv')
+    projects = pd.read_csv(ROOT 'raw_data / _data_centers_clean.csv')
     # Source uses short county labels; preserve independent cities separately.
     cities = {'Manassas City':'Manassas city','Harrisonburg City':'Harrisonburg city',
               'Norfolk':'Norfolk city','Portsmouth (city)':'Portsmouth city',
