@@ -4,3 +4,5 @@ matplotlib
 numpy
 plotly>=5.24
 shapely
+geopandas>=0.14
+requests>=2.31
