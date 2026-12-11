@@ -134,7 +134,6 @@ labels = {
     "County": ""
 }
 
-st.caption("THE DATA CENTER FOOTPRINT — LAYER 05")
 st.title("The Economics of Data Center Expansion")
 st.write("""
 Do Virginia communities with data centers experience greater employment
