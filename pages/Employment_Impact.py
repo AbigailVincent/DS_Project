@@ -325,6 +325,32 @@ st.caption(
 # st.caption("Next investigation: longer-term employment trends, industry-specific jobs and resident employment. These questions are not answered by the current data.")
 # st.divider()
 
+
+st.divider()
+
+st.subheader("Key takeaways")
+
+st.markdown("""
+Virginia counties and independent cities with recorded operating
+data centers experienced **higher average employment growth**
+than those without recorded operating data centers
+(**5.66% vs. 2.95%**) between 2022 and 2026.
+
+However, the Spearman correlation between data center expansion
+and employment growth is **+0.17 (weak)**, suggesting that
+adding more data centers does not necessarily lead to greater
+employment growth.
+
+Other factors, such as existing industries, workforce
+availability, population growth, and local economic conditions,
+may contribute to these differences. Additionally, employment
+data covers all industries included in QCEW, not just data
+center jobs, so this relationship should not be interpreted
+as causation.
+""")
+
+st.divider()
+
 with st.expander("Sources"):
     st.markdown("""
     - Sources: Cleanview, BLS QCEW and U.S. Census county boundaries.
