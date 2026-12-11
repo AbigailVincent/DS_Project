@@ -284,12 +284,36 @@ history = history.sort_values(["year", "qtr"])
 history["Quarter"] = history["year"].astype(str) + " Q" + history["qtr"].astype(str)
 # Index employment to the first quarter so differently sized economies can be compared.
 history["Employment index"] = history["employment"] / history.groupby("FIPS")["employment"].transform("first") * 100
-fig = px.line(history, x="Quarter", y="Employment index", color="County", markers=True, color_discrete_sequence=[BLUE, "#64748B"], labels={"Employment index": "Employment index (Q1 2022 = 100)"})
-fig.update_layout(template="plotly_white", height=340, legend_title_text="")
-st.plotly_chart(fig, use_container_width=True, key="county_comparison_history")
-st.caption("Index 100 = first-quarter 2022 employment. Net employment changes measure all covered industries, not jobs directly created by data centers.")
-st.divider()
 
+# Create the graph
+fig = px.line(
+    history,
+    x="Quarter",
+    y="Employment index",
+    color="County",
+    markers=True
+)
+
+# Simplify the x-axis
+fig.update_xaxes(
+    tickmode="array",
+    tickvals=["2022 Q1", "2023 Q1", "2024 Q1",
+              "2025 Q1", "2026 Q1"],
+    ticktext=["2022", "2023", "2024", "2025", "2026"],
+    tickangle=0,
+    title_text="Year"
+)
+
+fig.update_yaxes(
+    title_text="Employment Index (2022 = 100)"
+)
+
+# Display the graph
+st.plotly_chart(fig, use_container_width=True)
+
+st.caption(
+    "This graph is not limited to Data Centers jobs only"
+)
 # 05 — Transition to the next research question
 # st.caption("05 / LOUDOUN CASE STUDY")
 # st.header("Loudoun County: What is driving the growth?")
