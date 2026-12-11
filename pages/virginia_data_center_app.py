@@ -1,4 +1,4 @@
-"""Streamlit dashboard. Run: streamlit run virginia_data_center_app.py"""
+"""Streamlit dashboard. Run: streamlit run data_centers_and_crime.py"""
 from pathlib import Path
 import json
 import io
@@ -16,7 +16,7 @@ SCORE = 'Safety Score (out of 100)'
 BLUE = '#175aa8'
 NAVY = '#12345b'
 BOUNDARY_URL = 'https://www2.census.gov/geo/tiger/GENZ2024/shp/cb_2024_us_county_500k.zip'
-st.set_page_config(page_title='Virginia | Data centers and safety', layout='wide')
+st.set_page_config(page_title='Virginia | Data Centers and Crime', layout='wide')
 st.markdown('''<style>.stApp {background:#ffffff;color:#12345b} [data-testid="stSidebar"] {background:#eaf3ff;color:#12345b} h1,h2,h3 {color:#12345b !important} [data-testid="stMetricValue"] {color:#175aa8} </style>''', unsafe_allow_html=True)
 
 @st.cache_data
