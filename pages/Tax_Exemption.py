@@ -123,7 +123,8 @@ A value near 1 means that when one goes up, the other almost always goes up too.
 means no clear relationship. Here r is {r:.2f}, a strong positive link between the number of data
 centers and the tax revenue a state gives up.</p>
 <p><b>R-squared</b> is r multiplied by itself. It tells you how much of the variation in one measure
-is explained by the other. An R-squared of {r**2:.2f} means about {r**2:.0%} of the difference in
+is explained by the other.how much of the difference between states is explained by their data center counts?
+An R-squared of {r**2:.2f} means about {r**2:.0%} of the difference in
 exemption cost between these states lines up with differences in their data center counts. The
 remaining {1 - r**2:.0%} comes from other factors such as each state's tax rules and facility size.</p>
 <p><b>Linear axis</b> means the ruler adds the same amount each step. Texas and Virginia are much
