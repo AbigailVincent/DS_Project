@@ -51,7 +51,7 @@ def card(col, label, big, delta=None, delta_color="#5B6475", small=""):
                  f'<div class="small">{small}</div></div>', unsafe_allow_html=True)
 
 
-# ----------------------------------------------------------------------------- boundaries
+# ----------------------------------------------------------------------------- Map boundaries by tract
 @st.cache_data(show_spinner="Loading tract boundaries (first run downloads ~4.5 MB, then it's cached)...")
 def load_tract_geojson():
     if TRACT_GEOJSON_CACHE.exists():
@@ -77,6 +77,13 @@ def load_tract_geojson():
 def tract_names(gj):
     return pd.DataFrame([{"tract": ft["id"], "name": ft["properties"]["name"]} for ft in gj["features"]])
 
+def finish_map(fig):
+    """Shared map cleanup: faint tract boundaries, no basemap, so only Virginia's tracts are drawn."""
+    fig.update_traces(selector=dict(type="choroplethmap"),
+                      marker_line_width=0.4, marker_line_color="rgba(43, 58, 74, 0.2)")
+    fig.update_layout(map_style="white-bg", margin=dict(l=0, r=0, t=0, b=0), height=600,
+                      font_family="Source Sans 3")
+    return fig
 
 # ----------------------------------------------------------------------------- data centers
 @st.cache_data

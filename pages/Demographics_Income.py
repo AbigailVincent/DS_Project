@@ -65,7 +65,7 @@ if show_dots:
         text=dots["project_name"] + " (" + dots["status"] + ")",
         hoverinfo="text", name="Data center sites",
     ))
-fig.update_layout(margin=dict(l=0, r=0, t=0, b=0), height=600, font_family="Source Sans 3")
+tu.finish_map(fig)   # no tract outlines, Virginia's tracts only
 st.plotly_chart(fig, width="stretch")
 if view == "Median household income":
     st.caption("Income color scale runs from the 2nd to the 98th percentile so a few extreme tracts don't wash out the map.")
@@ -128,8 +128,8 @@ bar.update_layout(height=340, template="plotly_white", yaxis_title="% of data ce
 st.plotly_chart(bar, width="stretch")
 
 st.info(
-    "**Graph interpretation:** This shows whether income and data centers move together across tracts, not why data centers were sited "
-    "where they are."
+    "**Graph interpretation:** This shows whether income and data centers move together across tracts, where it appears to be the case, supported by p-value. "
+    "However, p-value may be inflated due to the geographic proximity of tracts, so spearman gives the most accurate measure of the relationship, which is that it is not statistically significant enough to say there is a concrete trend."
 )
 
 lost = int(filtered.merge(no_income[["tract"]], on="tract")["tract"].count())

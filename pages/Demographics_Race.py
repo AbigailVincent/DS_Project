@@ -63,7 +63,7 @@ if show_dots:
         text=dots["project_name"] + " (" + dots["status"] + ")",
         hoverinfo="text", name="Data center sites",
     ))
-fig.update_layout(margin=dict(l=0, r=0, t=0, b=0), height=600, font_family="Source Sans 3")
+tu.finish_map(fig)   # no tract outlines, Virginia's tracts only
 st.plotly_chart(fig, width="stretch")
 st.caption(f"Color scale is capped at the 98th percentile ({vmax:.0f}%) so a few extreme tracts don't wash out the map.")
 
