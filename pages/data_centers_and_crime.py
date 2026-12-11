@@ -96,7 +96,7 @@ def map_figure(data, projects, shapes):
     fig.update_geos(fitbounds='locations',visible=False,projection_type='mercator',bgcolor='#eaf3ff')
     return style(fig,650)
 
-st.title('Virginia data centers and safety')
+st.title('Virginia Data Centers and Crime')
 st.caption('Exploratory analysis of county and independent city safety scores and data center project locations.')
 try:
     safety, projects = load_data()
