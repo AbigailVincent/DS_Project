@@ -79,6 +79,7 @@ def load_data():
 
     counties = counties.to_crs(epsg=4326)
 
+
     return employment, growth, centers, counties
 
 
@@ -345,22 +346,11 @@ as causation.
 
 st.divider()
 
-st.caption("This analysis is based on Cleanview, BLS QCEW, and U.S. Census county boundaries. County and independent city records are matched by FIPS. Employment growth compares quarterly average workplace employment in Q2 2022 and Q2 2026. Facility counts are reconstructed from currently operating records with known opening years; missing years and closed facilities are not captured in the historical series. " \
+st.caption("Source: This analysis is based on Cleanview, BLS QCEW, and U.S. Census county boundaries. County and independent city records are matched by FIPS. Employment growth compares quarterly average workplace employment in Q2 2022 and Q2 2026. Facility counts are reconstructed from currently operating records with known opening years; missing years and closed facilities are not captured in the historical series. " \
 "Facility opening months are unavailable: calendar-year facility counts may include openings " \
 "after the employment comparison quarter. County boundaries are simplified and may introduce near-border assignment errors." \
 " Group means and medians are unweighted; correlation is descriptive, not causal." \
 " QCEW measures covered jobs by workplace, not unique workers or nearby residents' employment.")
-with st.expander("Sources"):
-    st.markdown("""
-    - Sources: Cleanview, BLS QCEW and U.S. Census county boundaries.
-    - County and independent city records are matched by FIPS.
-    - Employment growth compares quarterly average workplace employment in Q2 2022 and Q2 2026.
-    - Facility counts are reconstructed from currently operating records with known opening years; missing years and closed facilities are not captured in the historical series.
-    - Facility opening months are unavailable: calendar-year facility counts may include openings after the employment comparison quarter.
-    - County boundaries are simplified and may introduce near-border assignment errors.
-    - Group means and medians are unweighted; correlation is descriptive, not causal.
-    - QCEW measures covered jobs by workplace, not unique workers or nearby residents' employment.
-    """)
 
 
 from pathlib import Path
