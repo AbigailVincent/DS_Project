@@ -144,16 +144,10 @@ col1, col2, col3 = st.columns(3)
 col1.metric("Geographic areas", growth["FIPS"].nunique())
 col2.metric("Matched facility records", len(centers))
 col3.metric("Quarterly employment observations", len(employment))
-st.caption(" We used Cleaview BLS QCEW and Census boundaries to analyze and compare to see any growth in employment.")
+st.caption("Sources: Cleanview, BLS QCEW, and U.S. Census county boundaries were used to analyze employment growth. " \
+"The Cleanview dataset may not capture all data centers, " \
+"as the available CSV may not reflect the most recent facility openings or updates.")
 
-with st.expander("About the data"):
-    st.write("""
-    Cleanview gave us facility locations, status and opening years.
-    BLS QCEW provided information on workplace employment across covered industries.
-    Census boundaries connect the datasets by county or independent city.
-    Facility counts include currently operating records with known opening
-    years; they are not a complete historical inventory.
-    """)
 st.divider()
 
 # 01 — Geography and the largest expansions
@@ -229,7 +223,7 @@ st.caption("Each geographic area receives equal weight. Employment growth covers
 st.divider()
 
 # 03 — Test the relationship and sensitivity to major hubs
-st.header("More data centers. More jobs?")
+st.header("Does data center expansion drive employment growth?")
 st.write("Does adding more facilities correspond to faster employment growth, or is the relationship driven by a few major hubs?")
 dc_areas = growth[growth["data_center_count_2026"] > 0].copy()
 without_hubs = growth[~growth["FIPS"].isin(["51107", "51153"])].copy()
@@ -351,6 +345,11 @@ as causation.
 
 st.divider()
 
+st.caption("This analysis is based on Cleanview, BLS QCEW, and U.S. Census county boundaries. County and independent city records are matched by FIPS. Employment growth compares quarterly average workplace employment in Q2 2022 and Q2 2026. Facility counts are reconstructed from currently operating records with known opening years; missing years and closed facilities are not captured in the historical series. " \
+"Facility opening months are unavailable: calendar-year facility counts may include openings " \
+"after the employment comparison quarter. County boundaries are simplified and may introduce near-border assignment errors." \
+" Group means and medians are unweighted; correlation is descriptive, not causal." \
+" QCEW measures covered jobs by workplace, not unique workers or nearby residents' employment.")
 with st.expander("Sources"):
     st.markdown("""
     - Sources: Cleanview, BLS QCEW and U.S. Census county boundaries.
@@ -362,7 +361,6 @@ with st.expander("Sources"):
     - Group means and medians are unweighted; correlation is descriptive, not causal.
     - QCEW measures covered jobs by workplace, not unique workers or nearby residents' employment.
     """)
-    st.download_button("Download employment analysis", data=growth.to_csv(index=False), file_name="virginia_employment_analysis.csv", mime="text/csv")
 
 
 from pathlib import Path
