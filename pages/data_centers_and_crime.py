@@ -21,8 +21,8 @@ st.markdown('''<style>.stApp {background:#ffffff;color:#12345b} [data-testid="st
 
 @st.cache_data
 def load_data():
-    safety = pd.read_csv(ROOT / 'virginia_county_safety_scores.csv')
-    projects = pd.read_csv(ROOT / '_data_centers_clean.csv')
+    safety = pd.read_csv('pages/virginia_county_safety_scores.csv')
+    projects = pd.read_csv('pages/_data_centers_clean.csv')
     # Source uses short county labels; preserve independent cities separately.
     cities = {'Manassas City':'Manassas city','Harrisonburg City':'Harrisonburg city',
               'Norfolk':'Norfolk city','Portsmouth (city)':'Portsmouth city',
@@ -96,7 +96,7 @@ def map_figure(data, projects, shapes):
     fig.update_geos(fitbounds='locations',visible=False,projection_type='mercator',bgcolor='#eaf3ff')
     return style(fig,650)
 
-st.title('Virginia data centers and safety')
+st.title('Virginia Data Centers and Safety')
 st.caption('Exploratory analysis of county and independent city safety scores and data center project locations.')
 try:
     safety, projects = load_data()
